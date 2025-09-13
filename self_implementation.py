@@ -99,7 +99,7 @@ def evaluate(obj):
     # 4) Plain object: identity.
     return obj
 
-# ----- Messaging -----
+# Messaging
 
 def send(receiver_obj, message_name):
     found = _lookup_bfs(receiver_obj, message_name)
@@ -124,7 +124,7 @@ def send_with_params(receiver_obj, message_name, parameter_obj):
     assignSlot(activation, "parameter", parameter_obj)
     return evaluate(activation)
 
-# ----- Constructors -----
+# Constructors
 
 def block(messages):
     return Obj(messages=list(messages))
@@ -149,7 +149,7 @@ def boolean(b):
     assignSlot(o, "if", primitive("if"))
     return o
 
-# ----- Primitive library -----
+# Primitive library 
 
 def _get_value(obj):
     if obj.value is None:
@@ -234,7 +234,7 @@ _PRIMS = {
     "if": prim_if, "while": prim_while,
 }
 
-# ----- Pretty print (optional) -----
+# Pretty print
 
 def pretty(obj, depth=1):
     if isinstance(obj.value, (int, float)):
@@ -255,7 +255,7 @@ def pretty(obj, depth=1):
         inner[name + ("(P)" if is_parent else "")] = pretty(slot_obj, depth - 1)
     return f"{tag} {inner}"
 
-# ----- Demo -----
+# Demo
 
 def demo():
     # A) Arithmetic: 5 + 3
