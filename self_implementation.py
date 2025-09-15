@@ -3,18 +3,18 @@
 
 from collections import deque
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Core object shape
-# ──────────────────────────────────────────────────────────────────────────────
+
 
 class Obj:
     def __init__(self, value=None, prim=None, messages=None):
-        # If set, this holds a primitive (Python) value like an int/bool.
+        # If set, this holds a primitive value like an int/bool.
         self.value = value        # primitive number/bool or None
 
-        # If set, this holds a primitive function (a Python callable) that
+        # If set, this holds a primitive function that
         # implements behavior. It receives the "activation" object (see evaluate).
-        self.prim = prim          # primitive function (callable taking activation) or None
+        self.prim = prim          # primitive function or None
 
         # If set, this object is a BLOCK: a list of messages to evaluate in order.
         # Each message is either:
@@ -27,9 +27,9 @@ class Obj:
         # If is_parent_link is True, lookups BFS into that object as a "parent".
         self.slots = []
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Slot helpers (add/mark/replace)
-# ──────────────────────────────────────────────────────────────────────────────
+
 
 def assignSlot(obj, slot_name, slot_obj):
     """Create or replace slot `slot_name` so it refers to `slot_obj`."""
@@ -64,9 +64,8 @@ def copy(obj):
     new_obj.slots = list(obj.slots)  # new list, but same referenced slot objects
     return new_obj
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Direct slot access & parent enumeration
-# ──────────────────────────────────────────────────────────────────────────────
 
 def _direct_slot(obj, slot_name):
     """Return slot object if found directly on `obj` (no parent search)."""
@@ -81,9 +80,8 @@ def _parents(obj):
         if is_parent_link:
             yield slot_obj
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Lookup (BFS through parent links)
-# ──────────────────────────────────────────────────────────────────────────────
 
 def _lookup_bfs(start_obj, slot_name):
     """Find slot `slot_name` by BFS over parent links.
@@ -109,9 +107,9 @@ def _lookup_bfs(start_obj, slot_name):
             queue.append(parent_obj)
     return None
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Evaluation
-# ──────────────────────────────────────────────────────────────────────────────
+
 
 def evaluate(obj):
     """Evaluate an object according to the 4-rule Self-like semantics."""
@@ -139,9 +137,9 @@ def evaluate(obj):
     # 4) Plain object: identity (evaluating a bare object yields itself).
     return obj
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Messaging (method-send)
-# ──────────────────────────────────────────────────────────────────────────────
+
 
 def send(receiver_obj, message_name):
     """Send a parameterless message to `receiver_obj`.
@@ -180,9 +178,9 @@ def send_with_params(receiver_obj, message_name, parameter_obj):
     assignSlot(activation, "parameter", parameter_obj)
     return evaluate(activation)
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Constructors (helpers to create common object shapes)
-# ──────────────────────────────────────────────────────────────────────────────
+
 
 def block(messages):
     """Create a BLOCK object whose messages will be executed in order."""
@@ -216,9 +214,9 @@ def boolean(b):
     assignSlot(o, "if", primitive("if"))
     return o
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Primitive library (helpers + primitive function implementations)
-# ──────────────────────────────────────────────────────────────────────────────
+
 
 def _get_value(obj):
     """Extract the primitive value (int/bool) or error if not a value object."""
@@ -326,9 +324,9 @@ _PRIMS = {
     "if": prim_if, "while": prim_while,
 }
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Pretty print (for debugging/inspection)
-# ──────────────────────────────────────────────────────────────────────────────
+
 
 def pretty(obj, depth=1):
     """Return a nicely formatted string showing the object and its slots.
@@ -354,9 +352,9 @@ def pretty(obj, depth=1):
         inner[name + ("(P)" if is_parent else "")] = pretty(slot_obj, depth - 1)
     return f"{tag} {inner}"
 
-# ──────────────────────────────────────────────────────────────────────────────
+
 # Demo (walkthrough of features)
-# ──────────────────────────────────────────────────────────────────────────────
+
 
 def demo():
     # A) Arithmetic: 5 + 3
